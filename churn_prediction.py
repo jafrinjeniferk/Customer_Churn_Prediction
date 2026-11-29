@@ -1,7 +1,7 @@
+
 import pandas as pd
 
 from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 
@@ -11,11 +11,9 @@ df = pd.read_csv("customer_churn.csv")
 print("Dataset Loaded Successfully!\n")
 print(df.head())
 
-# Convert text columns to numbers
-le = LabelEncoder()
-
-df["Gender"] = le.fit_transform(df["Gender"])
-df["Contract"] = le.fit_transform(df["Contract"])
+# Encode categorical columns consistently
+df["Gender"] = df["Gender"].map({"Female": 0, "Male": 1})
+df["Contract"] = df["Contract"].map({"Monthly": 0, "Yearly": 1})
 
 # Features and Target
 X = df.drop(["CustomerID", "Churn"], axis=1)
@@ -47,24 +45,25 @@ while True:
 
     print("\nEnter Customer Details")
 
-    gender = input("Gender (Male/Female): ")
+    gender = input("Gender (Male/Female): ").strip().capitalize()
     age = int(input("Age: "))
     tenure = int(input("Tenure (months): "))
     monthly_charges = float(input("Monthly Charges: "))
-    contract = input("Contract (Monthly/Yearly): ")
+    contract = input("Contract (Monthly/Yearly): ").strip().capitalize()
     satisfaction = int(input("Satisfaction Score (1-10): "))
 
-    gender = le.fit_transform([gender])[0]
-    contract = le.fit_transform([contract])[0]
+    # Use the same encoding as training
+    gender = {"Female": 0, "Male": 1}[gender]
+    contract = {"Monthly": 0, "Yearly": 1}[contract]
 
-    customer = [[
-        gender,
-        age,
-        tenure,
-        monthly_charges,
-        contract,
-        satisfaction
-    ]]
+    customer = pd.DataFrame([{
+        "Gender": gender,
+        "Age": age,
+        "Tenure": tenure,
+        "MonthlyCharges": monthly_charges,
+        "Contract": contract,
+        "SatisfactionScore": satisfaction
+    }])
 
     prediction = model.predict(customer)
 
