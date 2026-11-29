@@ -38,34 +38,28 @@ The dataset contains customer details including:
 ## How to Run the Project
 
 ### 1. Clone the Repository
-```bash
 git clone https://github.com/jafrinjeniferk/Customer_Churn_Prediction.git
-```
 
 ### 2. Navigate to the Project Folder
-```bash
 cd Customer_Churn_Prediction
-```
+
 
 ### 3. Install Dependencies
-```bash
 pip install -r reqirements.txt
-```
+
 
 ### 4. Run the Python Program
-```bash
 python churn_prediction.py
-```
+
 
 ### 5. Enter Customer Details
 Provide the requested customer information in the terminal to receive a churn prediction.
 
 ## Sample Output
 
-```text
 Dataset Loaded Successfully!
 
-Accuracy: XX.XX %
+Accuracy: 100.0 %
 
 Enter Customer Details
 
@@ -92,7 +86,7 @@ Satisfaction Score (1-10): 8
 Prediction: Customer Likely To Stay
 
 Check another customer? (yes/no): no
-```
+
 
 ## Machine Learning Algorithm
 **Random Forest Classifier** is used to train the model based on customer features. It combines multiple decision trees to make classification predictions.
